@@ -10,7 +10,6 @@ import {
   Grid,
   AppBar,
   Toolbar,
-  IconButton,
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { styled } from '@mui/system';
@@ -22,30 +21,20 @@ import BarChartIcon from '@mui/icons-material/BarChart';
 import SecurityIcon from '@mui/icons-material/Security';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 
+// Full black background container
 const BackgroundBox = styled(Box)(({ theme }) => ({
   minHeight: '100vh',
-  backgroundImage:
-    'url(https://images.unsplash.com/photo-1605902711622-cfb43c44367f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80)',
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
+  backgroundColor: '#000',
   display: 'flex',
+  flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
   padding: theme.spacing(4),
   position: 'relative',
   overflow: 'hidden',
-  '&::after': {
-    content: '""',
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    zIndex: 1,
-  },
 }));
 
+// Scroll indicator (bouncing arrow)
 const ScrollDownIndicator = styled(Box)(({ theme }) => ({
   position: 'absolute',
   bottom: theme.spacing(8),
@@ -64,6 +53,7 @@ const ScrollDownIndicator = styled(Box)(({ theme }) => ({
   },
 }));
 
+// Glassy card for hero section
 const GlassCard = styled(Paper)(({ theme }) => ({
   position: 'relative',
   zIndex: 2,
@@ -91,31 +81,67 @@ function HomePage() {
   const navigate = useNavigate();
 
   return (
-    <>
-      <AppBar position="sticky" color="transparent" elevation={0} sx={{ backdropFilter: 'blur(10px)', background: 'rgba(0,0,0,0.3)' }}>
+    <Box
+      sx={{
+        backgroundColor: '#000',
+        color: '#fff',
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      {/* Navbar */}
+      <AppBar
+        position="sticky"
+        elevation={0}
+        sx={{
+          background: 'rgba(0, 0, 0, 0.7)',
+          backdropFilter: 'blur(10px)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+        }}
+      >
         <Toolbar>
-          <Typography variant="h5" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
+          <Typography
+            variant="h6"
+            sx={{
+              flexGrow: 1,
+              fontWeight: 'bold',
+              color: '#fff',
+            }}
+          >
             Asset Manager
           </Typography>
           <Button
-            color="inherit"
-            startIcon={<LoginIcon fontSize="medium" />}
             onClick={() => navigate('/login')}
-            sx={{ fontSize: '1rem', textTransform: 'none' }}
+            startIcon={<LoginIcon />}
+            sx={{
+              color: '#fff',
+              textTransform: 'none',
+              '&:hover': {
+                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+              },
+            }}
           >
             Login
           </Button>
           <Button
-            color="inherit"
-            startIcon={<PersonAddIcon fontSize="medium" />}
             onClick={() => navigate('/register')}
-            sx={{ fontSize: '1rem', textTransform: 'none', ml: 2 }}
+            startIcon={<PersonAddIcon />}
+            sx={{
+              color: '#fff',
+              textTransform: 'none',
+              ml: 2,
+              '&:hover': {
+                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+              },
+            }}
           >
             Register
           </Button>
         </Toolbar>
       </AppBar>
 
+      {/* Hero Section */}
       <BackgroundBox>
         <Container maxWidth="md">
           <GlassCard elevation={0}>
@@ -126,7 +152,7 @@ function HomePage() {
               initial={{ opacity: 0, y: -40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
-              sx={{ fontWeight: 'bold' }}
+              sx={{ fontWeight: 'bold', color: '#fff' }}
             >
               Personal Asset Manager
             </MotionTypography>
@@ -194,20 +220,29 @@ function HomePage() {
         <ScrollDownIndicator>
           <ArrowDownwardIcon fontSize="large" />
         </ScrollDownIndicator>
-      </BackgroundBox>  
+      </BackgroundBox>
 
+      {/* What is Asset Management */}
       <Container sx={{ py: 10 }}>
         <Typography
           variant="h4"
           align="center"
           gutterBottom
           fontWeight="bold"
-          sx={{ color: 'white' }}
+          sx={{ color: '#fff' }}
         >
           What is Asset Management?
         </Typography>
 
-        <Typography align="center" color="gray" sx={{ maxWidth: '700px', mx: 'auto', mb: 4 }}>
+        <Typography
+          align="center"
+          sx={{
+            maxWidth: '700px',
+            mx: 'auto',
+            mb: 4,
+            color: 'rgba(255,255,255,0.7)',
+          }}
+        >
           Asset management is about knowing what you own, where it is, and how it’s being used. Our system helps you track physical and digital assets, assign them, and maintain them with ease.
         </Typography>
 
@@ -215,10 +250,16 @@ function HomePage() {
           <img
             src="https://www.scnsoft.com/blog-pictures/software-development-outsourcing/asset-management-software.png"
             alt="Asset Management Illustration"
-            style={{ width: '100%', maxWidth: '700px', borderRadius: '16px' }}
+            style={{
+              width: '100%',
+              maxWidth: '700px',
+              borderRadius: '16px',
+              border: '1px solid rgba(255,255,255,0.1)',
+            }}
           />
         </Box>
 
+        {/* Features Grid */}
         <Grid container spacing={4} justifyContent="center">
           {[
             {
@@ -255,7 +296,7 @@ function HomePage() {
                 <Typography variant="h6" gutterBottom fontWeight="bold">
                   {feature.title}
                 </Typography>
-                <Typography variant="body2" color="gray">
+                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.7)' }}>
                   {feature.desc}
                 </Typography>
               </Paper>
@@ -263,74 +304,95 @@ function HomePage() {
           ))}
         </Grid>
 
+        {/* How It Works */}
         <Box sx={{ mt: 10 }}>
-  <Typography variant="h4" align="center" fontWeight="bold" color="white" gutterBottom>
-    How It Works
-  </Typography>
-  <Grid container spacing={4} mt={4} justifyContent="center">
-    {[
-      {
-        title: 'Add Assets',
-        description: 'Upload items with details and images.',
-        icon: '📦',
-      },
-      {
-        title: 'Assign',
-        description: 'Allocate to team members and track handovers.',
-        icon: '🔗',
-      },
-      {
-        title: 'Monitor & Report',
-        description: 'Track usage, status, and generate reports.',
-        icon: '📊',
-      },
-    ].map((step, i) => (
-      <Grid item xs={12} sm={4} key={i}>
-        <Paper
-          elevation={3}
-          sx={{
-            textAlign: 'center',
-            p: 4,
-            borderRadius: 4,
-            background: 'rgba(255,255,255,0.03)',
-            backdropFilter: 'blur(8px)',
-            border: '1px solid rgba(255,255,255,0.1)',
-            color: '#fff',
-          }}
-        >
-          <Box mb={2} fontSize={50}>{step.icon}</Box>
-          <Typography variant="h6" fontWeight="bold" gutterBottom>
-            {step.title}
+          <Typography
+            variant="h4"
+            align="center"
+            fontWeight="bold"
+            color="white"
+            gutterBottom
+          >
+            How It Works
           </Typography>
-          <Typography color="gray">{step.description}</Typography>
-        </Paper>
-      </Grid>
-    ))}
-  </Grid>
-</Box>
+          <Grid container spacing={4} mt={4} justifyContent="center">
+            {[
+              {
+                title: 'Add Assets',
+                description: 'Upload items with details and images.',
+                icon: '📦',
+              },
+              {
+                title: 'Assign',
+                description: 'Allocate to team members and track handovers.',
+                icon: '🔗',
+              },
+              {
+                title: 'Monitor & Report',
+                description: 'Track usage, status, and generate reports.',
+                icon: '📊',
+              },
+            ].map((step, i) => (
+              <Grid item xs={12} sm={4} key={i}>
+                <Paper
+                  elevation={3}
+                  sx={{
+                    textAlign: 'center',
+                    p: 4,
+                    borderRadius: 4,
+                    background: 'rgba(255,255,255,0.03)',
+                    backdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    color: '#fff',
+                  }}
+                >
+                  <Box mb={2} fontSize={50}>
+                    {step.icon}
+                  </Box>
+                  <Typography variant="h6" fontWeight="bold" gutterBottom>
+                    {step.title}
+                  </Typography>
+                  <Typography sx={{ color: 'rgba(255,255,255,0.7)' }}>
+                    {step.description}
+                  </Typography>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
       </Container>
 
+      {/* CTA Section */}
       <Box
-  sx={{
-    py: 6,
-    background: 'rgba(255,255,255,0.03)',
-    backdropFilter: 'blur(8px)',
-    borderTop: '1px solid rgba(255,255,255,0.1)',
-  }}
->
-  <Container>
-    <Typography variant="h5" align="center" fontWeight="bold" color="white">
-      Ready to take control of your assets?
-    </Typography>
-    <Stack direction="column" alignItems="center" spacing={2} mt={3}>
-      <Button variant="contained" size="large" onClick={() => navigate('/register')}>
-        Get Started Now
-      </Button>
-    </Stack>
-  </Container>
-</Box>
-
-    </>
+        sx={{
+          py: 6,
+          background: 'rgba(255,255,255,0.03)',
+          backdropFilter: 'blur(8px)',
+          borderTop: '1px solid rgba(255,255,255,0.1)',
+        }}
+      >
+        <Container>
+          <Typography variant="h5" align="center" fontWeight="bold" color="white">
+            Ready to take control of your assets?
+          </Typography>
+          <Stack direction="column" alignItems="center" spacing={2} mt={3}>
+            <Button
+              variant="contained"
+              size="large"
+              onClick={() => navigate('/register')}
+              sx={{
+                background: '#1976d2',
+                '&:hover': {
+                  background: '#1565c0',
+                },
+              }}
+            >
+              Get Started Now
+            </Button>
+          </Stack>
+        </Container>
+      </Box>
+    </Box>
   );
 }
 

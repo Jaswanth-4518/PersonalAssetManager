@@ -1,9 +1,9 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8080/api/assets';
+const API_URL = 'http://localhost:8081/api/assets';
 
 export const getMyAssets = async (token, page = 0, size = 5) => {
-  const response = await axios.get(`http://localhost:8080/api/assets?page=${page}&size=${size}`, {
+  const response = await axios.get(`http://localhost:8081/api/assets?page=${page}&size=${size}`, {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -22,21 +22,21 @@ export const createAsset = async (assetData, token) => {
 };
 
 export const fetchCategories = async (token) => {
-  const response = await axios.get('http://localhost:8080/api/admin/categories', {
+  const response = await axios.get('http://localhost:8081/api/admin/categories', {
     headers: { Authorization: `Bearer ${token}` }
   });
   return response.data;
 };
 
 export const fetchStatuses = async (token) => {
-  const response = await axios.get('http://localhost:8080/api/admin/statuses', {
+  const response = await axios.get('http://localhost:8081/api/admin/statuses', {
     headers: { Authorization: `Bearer ${token}` }
   });
   return response.data;
 };
 
 export const deleteAsset = async (id, token) => {
-  await axios.delete(`http://localhost:8080/api/assets/${id}`, {
+  await axios.delete(`http://localhost:8081/api/assets/${id}`, {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -44,7 +44,7 @@ export const deleteAsset = async (id, token) => {
 };
 
 export const getAssetById = async (id, token) => {
-  const response = await axios.get(`http://localhost:8080/api/assets/${id}`, {
+  const response = await axios.get(`http://localhost:8081/api/assets/${id}`, {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -53,7 +53,7 @@ export const getAssetById = async (id, token) => {
 };
 
 export const updateAsset = async (id, updatedAsset, token) => {
-  const response = await axios.put(`http://localhost:8080/api/assets/${id}`, updatedAsset, {
+  const response = await axios.put(`http://localhost:8081/api/assets/${id}`, updatedAsset, {
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json'
@@ -66,7 +66,7 @@ export const updateAsset = async (id, updatedAsset, token) => {
 
 export const createCategory = async (name, token) => {
   const response = await axios.post(
-    'http://localhost:8080/api/admin/categories',
+    'http://localhost:8081/api/admin/categories',
     { name },
     { headers: { Authorization: `Bearer ${token}` } }
   );
@@ -75,7 +75,7 @@ export const createCategory = async (name, token) => {
 
 export const updateCategory = async (id, name, token) => {
   const response = await axios.put(
-    `http://localhost:8080/api/admin/categories/${id}`,
+    `http://localhost:8081/api/admin/categories/${id}`,
     { name },
     { headers: { Authorization: `Bearer ${token}` } }
   );
@@ -83,7 +83,7 @@ export const updateCategory = async (id, name, token) => {
 };
 
 export const deleteCategory = async (id, token) => {
-  await axios.delete(`http://localhost:8080/api/admin/categories/${id}`, {
+  await axios.delete(`http://localhost:8081/api/admin/categories/${id}`, {
     headers: { Authorization: `Bearer ${token}` }
   });
 };
@@ -92,7 +92,7 @@ export const deleteCategory = async (id, token) => {
 
 export const createStatus = async (name, token) => {
   const response = await axios.post(
-    'http://localhost:8080/api/admin/statuses',
+    'http://localhost:8081/api/admin/statuses',
     { name },
     { headers: { Authorization: `Bearer ${token}` } }
   );
@@ -101,7 +101,7 @@ export const createStatus = async (name, token) => {
 
 export const updateStatus = async (id, name, token) => {
   const response = await axios.put(
-    `http://localhost:8080/api/admin/statuses/${id}`,
+    `http://localhost:8081/api/admin/statuses/${id}`,
     { name },
     { headers: { Authorization: `Bearer ${token}` } }
   );
@@ -109,7 +109,7 @@ export const updateStatus = async (id, name, token) => {
 };
 
 export const deleteStatus = async (id, token) => {
-  await axios.delete(`http://localhost:8080/api/admin/statuses/${id}`, {
+  await axios.delete(`http://localhost:8081/api/admin/statuses/${id}`, {
     headers: { Authorization: `Bearer ${token}` }
   });
 };
